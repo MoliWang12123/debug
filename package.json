@@ -1,0 +1,1 @@
+{"name":"campus-debug-assistant","version":"1.0.0","scripts":{"start":"python -m http.server 8080"},"description":"大学生编程作业智能答疑与Debug助手"}

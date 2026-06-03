@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>大学生编程作业智能答疑与Debug助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">AI课程辅助工具</p>
+      <h1>大学生编程作业智能答疑与Debug助手</h1>
+      <p class="subtitle">面向C、Python与JavaScript基础课程，完成代码问题识别、错误原因解释、修改建议生成与学习记录归档。</p>
+    </div>
+    <div class="hero-card">
+      <span>当前状态</span>
+      <strong id="statusText">待分析</strong>
+      <small>支持本地静态部署，数据仅保存在浏览器本地。</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="section-title">
+        <h2>代码输入</h2>
+        <button id="loadDemo">载入示例</button>
+      </div>
+      <div class="form-grid">
+        <label>编程语言
+          <select id="language">
+            <option value="python">Python</option>
+            <option value="c">C语言</option>
+            <option value="javascript">JavaScript</option>
+          </select>
+        </label>
+        <label>问题类型
+          <select id="problemType">
+            <option>运行报错</option>
+            <option>结果不正确</option>
+            <option>语法检查</option>
+            <option>代码优化</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="codeInput" spellcheck="false" placeholder="请粘贴需要检查的代码。示例：for i in range(5) print(i)"></textarea>
+      <div class="actions">
+        <button class="primary" id="analyzeBtn">开始智能分析</button>
+        <button id="clearBtn">清空</button>
+        <button id="exportBtn">导出分析报告</button>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-title">
+        <h2>分析结果</h2>
+        <span id="scoreBadge" class="badge">未评分</span>
+      </div>
+      <div id="result" class="result-empty">输入代码后点击“开始智能分析”，系统将生成错误定位、原因解释和修改建议。</div>
+    </section>
+  </main>
+
+  <section class="panel history-panel">
+    <div class="section-title">
+      <h2>历史记录</h2>
+      <button id="resetHistory">清除记录</button>
+    </div>
+    <div id="history" class="history-list"></div>
+  </section>
+
+  <footer>
+    <p>项目目标：降低初学者调试门槛，形成“问题定位—原因解释—修改建议—学习记录”的闭环。</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
